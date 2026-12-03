@@ -9,7 +9,7 @@ export default configureAllowedScripts({
     // our actual local postinstall script still runs via the tool's separate local-scripts step.
     '@0.0.1': 'FORBID',
     'node_modules/@parcel/watcher@2.6.0': 'ALLOW',
-    'node_modules/cypress@15.21.1': 'ALLOW',
+    'node_modules/cypress@15.21.2': 'ALLOW',
     'node_modules/esbuild@0.28.2': 'ALLOW',
     'node_modules/fsevents@2.3.3': 'ALLOW',
     'node_modules/protobufjs@7.6.6': 'ALLOW',
