@@ -158,19 +158,19 @@
     },
     "@badeball/cypress-cucumber-preprocessor": {
       "glob": "^14.0.4",
-      "minimatch": "^11.0.5"
+      "minimatch": "^11.0.11"
     },
     "jest": {
-      "minimatch": "^11.0.5"
+      "minimatch": "^11.0.11"
     },
     "find-cypress-specs": {
-      "minimatch": "^11.0.5"
+      "minimatch": "^11.0.11"
     },
     "eslint": {
-      "minimatch": "^11.0.8"
+      "minimatch": "^11.0.11"
     },
     "@eslint/config-array": {
-      "minimatch": "^11.0.8"
+      "minimatch": "^11.0.11"
     },
     "@opentelemetry/instrumentation-http": "^0.223.2",
     "patch-package": {
