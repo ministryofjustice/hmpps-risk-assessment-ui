@@ -4,8 +4,11 @@ const { useMicrosoftOpenTelemetry } = require('@microsoft/opentelemetry')
 if (process.env.APPINSIGHTS_DISABLE !== 'true' && process.env.APPINSIGHTS_INSTRUMENTATIONKEY !== '') {
   // Set service name via env (read by the distro's env resource detector) rather than the
   // `resource` option, which throws in @microsoft/opentelemetry 1.5.0 (Object.assign on ResourceImpl)
-  if (!process.env.OTEL_SERVICE_NAME && process.env.npm_package_name) {
-    process.env.OTEL_SERVICE_NAME = process.env.npm_package_name
+  // The name is read from package.json because npm_package_name only exists when the app is started with `npm start`,
+  // and the Docker image starts it with `node start.js`
+  if (!process.env.OTEL_SERVICE_NAME) {
+    // eslint-disable-next-line n/global-require
+    process.env.OTEL_SERVICE_NAME = require('./package.json').name
   }
   useMicrosoftOpenTelemetry({
     // Without this the distro prints every span/log/metric to stdout when no Azure Monitor connection string is set
