@@ -24,6 +24,7 @@ const noCache = require('./common/utils/no-cache')
 const { mdcSetup } = require('./common/logging/logger-mdc')
 const { updateCorrelationId } = require('./common/middleware/updateCorrelationId')
 const { applicationInsights } = require('./common/config')
+const { name: packageName } = require('./package.json')
 const {
   encodeHTML,
   extractLink,
@@ -77,7 +78,7 @@ function initialiseApplicationInsights() {
     return
   }
 
-  const roleName = process.env.npm_package_name
+  const roleName = packageName
 
   logger.info(`Application Insights enabled with role name '${roleName}'`)
 }
@@ -178,7 +179,7 @@ async function initialiseGlobalMiddleware(app) {
 
   // add role name to app so it can be picked up in front end templates
   // eslint-disable-next-line no-param-reassign
-  app.locals.applicationInsightsRoleName = process.env.npm_package_name
+  app.locals.applicationInsightsRoleName = packageName
 
   // must be after session since we need session
   app.use(mdcSetup)
